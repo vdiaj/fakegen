@@ -3,6 +3,10 @@ import type { AddressData } from "@/components/AddressCard";
 import type { PersonData } from "@/components/PersonCard";
 import type { FinanceData } from "@/components/FinanceCard";
 import type { InternetData } from "@/components/InternetCard";
+import type { CommerceData } from "@/components/CommerceCard";
+import type { VehicleData } from "@/components/VehicleCard";
+import type { CompanyData } from "@/components/CompanyCard";
+import type { LoremData } from "@/components/LoremCard";
 
 export const generateAddress = (countryLabel: string): AddressData => {
   return {
@@ -73,6 +77,56 @@ export const exportToJSON = (data: any[], filename: string) => {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+};
+
+export const generateCommerce = (): CommerceData => {
+  return {
+    productName: faker.commerce.productName(),
+    department: faker.commerce.department(),
+    price: faker.commerce.price({ min: 10, max: 1000, dec: 2, symbol: '$' }),
+    productDescription: faker.commerce.productDescription(),
+    isbn: faker.commerce.isbn(),
+    productAdjective: faker.commerce.productAdjective(),
+    productMaterial: faker.commerce.productMaterial(),
+  };
+};
+
+export const generateVehicle = (): VehicleData => {
+  return {
+    manufacturer: faker.vehicle.manufacturer(),
+    model: faker.vehicle.model(),
+    type: faker.vehicle.type(),
+    fuel: faker.vehicle.fuel(),
+    vin: faker.vehicle.vin(),
+    color: faker.vehicle.color(),
+    vrm: faker.vehicle.vrm(),
+  };
+};
+
+export const generateCompany = (): CompanyData => {
+  return {
+    name: faker.company.name(),
+    catchPhrase: faker.company.catchPhrase(),
+    bs: faker.company.buzzPhrase(),
+    industry: faker.company.buzzNoun(),
+    buzzword: faker.company.buzzAdjective(),
+    buzzPhrase: faker.company.buzzPhrase(),
+    buzzAdjective: faker.company.buzzAdjective(),
+    buzzNoun: faker.company.buzzNoun(),
+    buzzVerb: faker.company.buzzVerb(),
+  };
+};
+
+export const generateLorem = (): LoremData => {
+  return {
+    word: faker.lorem.word(),
+    words: faker.lorem.words(5),
+    sentence: faker.lorem.sentence(),
+    paragraph: faker.lorem.paragraph(),
+    paragraphs: faker.lorem.paragraphs(3),
+    slug: faker.lorem.slug(),
+    lines: faker.lorem.lines(3),
+  };
 };
 
 export const exportToCSV = (data: any[], filename: string) => {
